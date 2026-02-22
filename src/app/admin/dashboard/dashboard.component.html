@@ -1,0 +1,137 @@
+<!-- Stats Cards -->
+<div class="stats-grid">
+    <div class="stat-card">
+        <div class="stat-icon blue">
+            <mat-icon>schedule</mat-icon>
+        </div>
+        <div class="stat-body">
+            <span class="stat-value">{{ totalHours | number:'1.1-1' }}</span>
+            <span class="stat-label">Total Hours Logged</span>
+        </div>
+        <div class="stat-trend up">
+            <mat-icon>trending_up</mat-icon>
+        </div>
+    </div>
+
+    <div class="stat-card">
+        <div class="stat-icon green">
+            <mat-icon>play_circle</mat-icon>
+        </div>
+        <div class="stat-body">
+            <span class="stat-value">{{ activeEntries }}</span>
+            <span class="stat-label">Active Sessions</span>
+        </div>
+        <div class="stat-badge active" *ngIf="activeEntries > 0">Live</div>
+    </div>
+
+    <div class="stat-card">
+        <div class="stat-icon purple">
+            <mat-icon>group</mat-icon>
+        </div>
+        <div class="stat-body">
+            <span class="stat-value">{{ uniqueUsers }}</span>
+            <span class="stat-label">Active Users</span>
+        </div>
+    </div>
+
+    <div class="stat-card">
+        <div class="stat-icon orange">
+            <mat-icon>assignment</mat-icon>
+        </div>
+        <div class="stat-body">
+            <span class="stat-value">{{ totalEntries }}</span>
+            <span class="stat-label">Total Entries</span>
+        </div>
+    </div>
+</div>
+
+<!-- Time Entries Table -->
+<div class="table-card">
+    <div class="table-header">
+        <div class="table-title">
+            <mat-icon>list_alt</mat-icon>
+            <h2>All Time Entries</h2>
+        </div>
+        <div class="table-actions">
+            <button class="action-btn" routerLink="/admin/reports">
+                <mat-icon>bar_chart</mat-icon>
+                View Reports
+            </button>
+        </div>
+    </div>
+
+    <div class="table-wrapper" *ngIf="timeEntries.length > 0; else noData">
+        <table mat-table [dataSource]="timeEntries">
+
+            <ng-container matColumnDef="user">
+                <th mat-header-cell *matHeaderCellDef>User</th>
+                <td mat-cell *matCellDef="let e">
+                    <div class="user-cell">
+                        <div class="user-chip">{{ e.user?.name?.charAt(0) | uppercase }}</div>
+                        <span>{{ e.user?.name || '—' }}</span>
+                    </div>
+                </td>
+            </ng-container>
+
+            <ng-container matColumnDef="project">
+                <th mat-header-cell *matHeaderCellDef>Project</th>
+                <td mat-cell *matCellDef="let e">
+                    <span class="project-tag">{{ e.task?.project?.name || '—' }}</span>
+                </td>
+            </ng-container>
+
+            <ng-container matColumnDef="task">
+                <th mat-header-cell *matHeaderCellDef>Task</th>
+                <td mat-cell *matCellDef="let e">{{ e.task?.name || '—' }}</td>
+            </ng-container>
+
+            <ng-container matColumnDef="startTime">
+                <th mat-header-cell *matHeaderCellDef>Start</th>
+                <td mat-cell *matCellDef="let e">{{ e.startTime | date:'MMM d, h:mm a' }}</td>
+            </ng-container>
+
+            <ng-container matColumnDef="endTime">
+                <th mat-header-cell *matHeaderCellDef>End</th>
+                <td mat-cell *matCellDef="let e">
+                    {{ e.endTime ? (e.endTime | date:'MMM d, h:mm a') : '—' }}
+                </td>
+            </ng-container>
+
+            <ng-container matColumnDef="totalHours">
+                <th mat-header-cell *matHeaderCellDef>Hours</th>
+                <td mat-cell *matCellDef="let e">
+                    <span class="hours-badge">{{ e.totalHours | number:'1.2-2' }}h</span>
+                </td>
+            </ng-container>
+
+            <ng-container matColumnDef="status">
+                <th mat-header-cell *matHeaderCellDef>Status</th>
+                <td mat-cell *matCellDef="let e">
+                    <span class="status-badge" [class.active]="!e.endTime" [class.done]="e.endTime">
+                        <span class="status-dot"></span>
+                        {{ e.endTime ? 'Completed' : 'Active' }}
+                    </span>
+                </td>
+            </ng-container>
+
+            <ng-container matColumnDef="actions">
+                <th mat-header-cell *matHeaderCellDef>Actions</th>
+                <td mat-cell *matCellDef="let e">
+                    <button class="icon-btn" (click)="viewScreenshots(e)" matTooltip="View Screenshots">
+                        <mat-icon>photo_library</mat-icon>
+                    </button>
+                </td>
+            </ng-container>
+
+            <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+            <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+        </table>
+    </div>
+
+    <ng-template #noData>
+        <div class="empty-state">
+            <mat-icon>inbox</mat-icon>
+            <p>No time entries recorded yet</p>
+        </div>
+    </ng-template>
+</div>

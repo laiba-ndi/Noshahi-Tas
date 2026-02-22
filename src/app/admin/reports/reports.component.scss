@@ -1,0 +1,201 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+:host {
+    font-family: 'Inter', sans-serif;
+    display: block;
+}
+
+.page-header {
+    margin-bottom: 28px;
+
+    h2 {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        color: white;
+        font-size: 20px;
+        font-weight: 600;
+        margin: 0 0 6px;
+
+        mat-icon {
+            color: #6366f1;
+        }
+    }
+
+    p {
+        color: rgba(255, 255, 255, 0.45);
+        margin: 0;
+        font-size: 13px;
+    }
+}
+
+.reports-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+    gap: 20px;
+}
+
+.report-card {
+    background: #1a1d2e;
+    border: 1px solid rgba(255, 255, 255, 0.07);
+    border-radius: 16px;
+    overflow: hidden;
+}
+
+.report-card-header {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 20px 24px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+
+    h3 {
+        margin: 0;
+        color: white;
+        font-size: 15px;
+        font-weight: 600;
+    }
+
+    p {
+        margin: 2px 0 0;
+        color: rgba(255, 255, 255, 0.4);
+        font-size: 12px;
+    }
+}
+
+.report-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+
+    mat-icon {
+        font-size: 20px;
+        width: 20px;
+        height: 20px;
+        color: white;
+    }
+
+    &.blue {
+        background: linear-gradient(135deg, #3b82f6, #1d4ed8);
+        box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3);
+    }
+
+    &.purple {
+        background: linear-gradient(135deg, #8b5cf6, #6d28d9);
+        box-shadow: 0 4px 12px rgba(139, 92, 246, 0.3);
+    }
+}
+
+.report-table-wrapper {
+    overflow-x: auto;
+}
+
+::ng-deep {
+    .mat-mdc-table {
+        background: transparent !important;
+    }
+
+    .mat-mdc-header-row {
+        background: rgba(255, 255, 255, 0.03) !important;
+    }
+
+    .mat-mdc-header-cell {
+        color: rgba(255, 255, 255, 0.4) !important;
+        font-size: 11px !important;
+        font-weight: 600 !important;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.05) !important;
+        padding: 12px 20px !important;
+    }
+
+    .mat-mdc-row {
+        background: transparent !important;
+
+        &:hover {
+            background: rgba(99, 102, 241, 0.05) !important;
+        }
+    }
+
+    .mat-mdc-cell {
+        color: rgba(255, 255, 255, 0.7) !important;
+        font-size: 13px !important;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.04) !important;
+        padding: 14px 20px !important;
+    }
+}
+
+.proj-pill {
+    background: rgba(59, 130, 246, 0.12);
+    color: #60a5fa;
+    border: 1px solid rgba(59, 130, 246, 0.2);
+    padding: 3px 10px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 500;
+}
+
+.user-cell {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.user-chip {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #6366f1, #8b5cf6);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    font-weight: 600;
+    color: white;
+}
+
+.bar-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+}
+
+.bar-fill {
+    height: 8px;
+    border-radius: 4px;
+    background: linear-gradient(90deg, #3b82f6, #6366f1);
+    min-width: 4px;
+    transition: width 0.5s ease;
+
+    &.purple {
+        background: linear-gradient(90deg, #8b5cf6, #6366f1);
+    }
+}
+
+.bar-val {
+    font-size: 12px;
+    font-weight: 600;
+    color: rgba(255, 255, 255, 0.7);
+    white-space: nowrap;
+}
+
+.empty-state {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 40px 20px;
+    color: rgba(255, 255, 255, 0.3);
+    font-size: 13px;
+
+    mat-icon {
+        font-size: 20px;
+        width: 20px;
+        height: 20px;
+    }
+}

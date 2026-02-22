@@ -1,0 +1,51 @@
+.content-container {
+    padding: 24px;
+    display: flex;
+    justify-content: center;
+}
+
+.task-card {
+    width: 100%;
+    max-width: 600px;
+}
+
+.timer-display {
+    font-size: 48px;
+    text-align: center;
+    margin: 24px 0;
+    font-family: monospace;
+    color: #333;
+}
+
+.timer-display.active {
+    color: #4caf50;
+}
+
+.status-indicator {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #f44336;
+    font-weight: bold;
+    margin-bottom: 24px;
+    gap: 8px;
+}
+
+/* Add blink animation to the recording dot */
+.blink-anim {
+    animation: blinker 1.5s linear infinite;
+}
+
+@keyframes blinker {
+    50% {
+        opacity: 0;
+    }
+}
+
+.entry-form {
+    margin-top: 16px;
+}
+
+.full-width {
+    width: 100%;
+}

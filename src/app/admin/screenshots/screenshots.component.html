@@ -1,0 +1,52 @@
+<div class="page-header">
+    <button class="back-btn" (click)="goBack()">
+        <mat-icon>arrow_back</mat-icon>
+        Back to Dashboard
+    </button>
+    <h2><mat-icon>photo_library</mat-icon> Screenshots</h2>
+</div>
+
+<div class="entry-info" *ngIf="entry">
+    <div class="info-pill">
+        <mat-icon>person</mat-icon>
+        <span>{{ entry.user?.name }}</span>
+    </div>
+    <div class="info-pill">
+        <mat-icon>folder</mat-icon>
+        <span>{{ entry.task?.project?.name }}</span>
+    </div>
+    <div class="info-pill">
+        <mat-icon>assignment</mat-icon>
+        <span>{{ entry.task?.name }}</span>
+    </div>
+    <div class="info-pill">
+        <mat-icon>schedule</mat-icon>
+        <span>{{ entry.totalHours | number:'1.2-2' }} hours</span>
+    </div>
+</div>
+
+<div class="screenshots-grid" *ngIf="screenshots.length > 0; else noScreenshots">
+    <div class="screenshot-card" *ngFor="let s of screenshots">
+        <div class="screenshot-img-wrapper">
+            <img [src]="baseUrl + '/' + s.filePath" [alt]="s.capturedAt | date" loading="lazy">
+            <div class="screenshot-overlay">
+                <a [href]="baseUrl + '/' + s.filePath" target="_blank" class="view-btn">
+                    <mat-icon>open_in_new</mat-icon>
+                    View Full
+                </a>
+            </div>
+        </div>
+        <div class="screenshot-footer">
+            <mat-icon>access_time</mat-icon>
+            <span>{{ s.capturedAt | date:'MMM d, h:mm a' }}</span>
+        </div>
+    </div>
+</div>
+
+<ng-template #noScreenshots>
+    <div class="empty-state">
+        <mat-icon>no_photography</mat-icon>
+        <h3>No screenshots captured</h3>
+        <p>Screenshots are taken automatically during tracked sessions</p>
+    </div>
+</ng-template>

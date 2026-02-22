@@ -1,0 +1,39 @@
+<mat-toolbar color="primary">
+    <button mat-icon-button (click)="goBack()" [disabled]="isActive" aria-label="Back">
+        <mat-icon>arrow_back</mat-icon>
+    </button>
+    <span>Task Execution</span>
+</mat-toolbar>
+
+<div class="content-container">
+    <mat-card class="task-card">
+        <mat-card-header>
+            <mat-card-title>{{ task?.name }}</mat-card-title>
+            <mat-card-subtitle>Project: {{ task?.project?.name }}</mat-card-subtitle>
+        </mat-card-header>
+
+        <mat-card-content>
+            <div class="timer-display" [ngClass]="{'active': isActive}">
+                {{ timerDisplay }}
+            </div>
+
+            <div *ngIf="isActive" class="status-indicator">
+                <mat-icon color="warn" class="blink-anim">fiber_manual_record</mat-icon>
+                <span>Recording time & taking random screenshots...</span>
+            </div>
+
+            <form [formGroup]="entryForm" class="entry-form">
+                <mat-form-field appearance="outline" class="full-width">
+                    <mat-label>Task Output / Notes</mat-label>
+                    <textarea matInput formControlName="output" rows="4" placeholder="What did you accomplish?"
+                        [disabled]="!isActive"></textarea>
+                </mat-form-field>
+            </form>
+        </mat-card-content>
+
+        <mat-card-actions align="end">
+            <button mat-raised-button color="primary" *ngIf="!isActive" (click)="startTask()">Start Task</button>
+            <button mat-raised-button color="warn" *ngIf="isActive" (click)="stopTask()">Stop Task & Save</button>
+        </mat-card-actions>
+    </mat-card>
+</div>

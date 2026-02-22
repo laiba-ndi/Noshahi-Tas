@@ -1,0 +1,65 @@
+<div class="admin-layout" [class.sidebar-collapsed]="sidebarCollapsed()">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+        <div class="sidebar-brand">
+            <div class="brand-icon">
+                <mat-icon>timer</mat-icon>
+            </div>
+            <span class="brand-name">TimeTrack</span>
+        </div>
+
+        <nav class="sidebar-nav">
+            @for (item of navItems; track item.route) {
+            <a class="nav-item" [routerLink]="item.route" routerLinkActive="active"
+                [routerLinkActiveOptions]="{exact: item.route === '/admin'}"
+                [matTooltip]="sidebarCollapsed() ? item.label : ''" matTooltipPosition="right">
+                <mat-icon class="nav-icon">{{item.icon}}</mat-icon>
+                <span class="nav-label">{{item.label}}</span>
+            </a>
+            }
+        </nav>
+
+        <div class="sidebar-footer">
+            <div class="user-info">
+                <div class="user-avatar">{{currentUser?.name?.charAt(0) | uppercase}}</div>
+                <div class="user-details">
+                    <span class="user-name">{{currentUser?.name}}</span>
+                    <span class="user-role">{{currentUser?.role}}</span>
+                </div>
+            </div>
+        </div>
+    </aside>
+
+    <!-- MAIN AREA -->
+    <div class="main-area">
+
+        <!-- TOP HEADER -->
+        <header class="topbar">
+            <button class="toggle-btn" (click)="toggleSidebar()" matRipple>
+                <mat-icon>{{sidebarCollapsed() ? 'menu_open' : 'menu'}}</mat-icon>
+            </button>
+
+            <div class="topbar-title">
+                <h1>Admin Dashboard</h1>
+            </div>
+
+            <div class="topbar-actions">
+                <div class="topbar-time">
+                    <mat-icon>access_time</mat-icon>
+                    <span>{{ today | date:'EEE, MMM d, y' }}</span>
+                </div>
+                <button class="logout-btn" (click)="logout()" matRipple>
+                    <mat-icon>logout</mat-icon>
+                    <span>Logout</span>
+                </button>
+            </div>
+        </header>
+
+        <!-- PAGE CONTENT -->
+        <main class="page-content">
+            <router-outlet />
+        </main>
+
+    </div>
+</div>
